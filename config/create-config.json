@@ -1,0 +1,388 @@
+{
+  "csvFields": [
+    {
+      "name": "id",
+      "type": "string",
+      "description": "unique identifier as short SHA-1 hash with at least 6 characters and max 8 characters"
+    },
+    {
+      "name": "start",
+      "type": "date",
+      "format": "YYYY-MM-dd hh:mm:ss"
+    },
+    {
+      "name": "end",
+      "type": "date",
+      "format": "YYYY-MM-dd hh:mm:ss"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "description": "Duriation in rounded Minutes between start and end"
+    },
+    {
+      "name": "project",
+      "type": "string",
+      "staticContent": "mobilezone Performance [33]"
+    },
+    {
+      "name": "task",
+      "type": "string",
+      "staticContent": "Software-Entwicklung [29]"
+    },
+    {
+      "name": "note",
+      "type": "string",
+      "description": "name of the task or meeting"
+    }
+  ],
+  "rules": {
+    "workingHoursPerWeekdayDay": [
+      {
+        "weekday": "Monday",
+        "minHours": 0.75,
+        "maxHours": 2.25,
+        "startTimeFrom": "09:16",
+        "startTimeTo": "9:57",
+        "endTimeFrom": "14:45",
+        "endTimeTo": "16:30",
+        "minimumTasksOrMeetings": 2,
+        "maximumTasksOrMeetings": 5
+      },
+      {
+        "weekday": "Tuesday",
+        "minHours": 7.8,
+        "maxHours": 8.7,
+        "startTimeFrom": "08:35",
+        "startTimeTo": "9:30",
+        "endTimeFrom": "17:45",
+        "endTimeTo": "19:10",
+        "minimumTasksOrMeetings": 6,
+        "maximumTasksOrMeetings": 12
+      },
+      {
+        "weekday": "Wednesday",
+        "minHours": 7.9,
+        "maxHours": 9.3,
+        "startTimeFrom": "08:35",
+        "startTimeTo": "9:30",
+        "endTimeFrom": "17:45",
+        "endTimeTo": "19:10",
+        "minimumTasksOrMeetings": 7,
+        "maximumTasksOrMeetings": 14
+      },
+      {
+        "weekday": "Thursday",
+        "minHours": 7.9,
+        "maxHours": 8.7,
+        "startTimeFrom": "08:35",
+        "startTimeTo": "9:30",
+        "endTimeFrom": "17:45",
+        "endTimeTo": "19:10",
+        "minimumTasksOrMeetings": 5,
+        "maximumTasksOrMeetings": 10
+      },
+      {
+        "weekday": "Friday",
+        "minHours": 0.75,
+        "maxHours": 1.5,
+        "startTimeFrom": "08:35",
+        "startTimeTo": "9:30",
+        "endTimeFrom": "10:45",
+        "endTimeTo": "11:00",
+        "minimumTasksOrMeetings": 2,
+        "maximumTasksOrMeetings": 6
+      },
+      {
+        "weekday": "Saturday",
+        "minHours": 0,
+        "maxHours": 0,
+        "minimumTasksOrMeetings": 0,
+        "maximumTasksOrMeetings": 0
+      },
+      {
+        "weekday": "Sunday",
+        "minHours": 0,
+        "maxHours": 0,
+        "minimumTasksOrMeetings": 0,
+        "maximumTasksOrMeetings": 0
+      }
+    ],
+    "initialTaskPerDay": "pm",
+    "taskName": "pick random task name from array",
+    "minimumMinutesBetweenEntries": 1,
+    "maximumMinutesBetweenEntries": 12,
+    "maximumMinutesBetweenEntriesForADay": 75,
+    "lunchBreak": {
+      "minimumMinutes": 30,
+      "maximumMinutes": 57,
+      "startTimeFrom": "12:10",
+      "startTimeTo": "12:40"
+    },
+    "minimumHoursPerMonth": 110,
+    "maximumHoursPerMonth": 140
+  },
+  "instructions": [
+    "Create a time sheet with entries in the form of tasks and meetings for the period specified in the chat.",
+    "The order of instructions (fields instructions, singleDayInstructions, entryInstructions) in an array reflects the priority of the instructions. Index 0 therefore has the highest priority.",
+    "Note all rules under 'rules' including sub-rules and definitions.",
+    "Breaks are not working hours. Therefore, they may not be included in the calculation of working time. Furthermore, breaks may not be added as entries.",
+    "Use the instructions from singleDayInstructions for each individual day.",
+    "Use the instructions from entryInstructions for each entry (tasks and meetings)."
+  ],
+  "singleDayInstructions": [
+    "Get the weekday and use the rules from rules.workingHoursPerWeekdayDay to get the working hours for the day.",
+    "Add all meetings from meetings that match the weekday. Use a random meeting duration between the minimumMinutes and maximumMinutes from the meeting rules, e.g. Math.floor(Math.random() * (max - min + 1)) + min.",
+    "Every meeting has to start from its defined startTime and should not overlap with other meetings. Meetings should not overlap with the lunch break. Meetings should not overlap with the tasks.",
+    "Add the initial entry per day (task id defined in rules.initialTaskPerDay). Choose a random start time between the startTimeFrom and startTimeEnd of the working hours for the day.",
+    "Add the lunch break.",
+    "Fill the gaps between the meetings and the lunch break with entries from tasks.",
+    "Add a short break in the afternoons of tuesdays, wednesdays and thursdays with a duration of 6 to 12 minutes if possible. The break should be a gap between two entries."
+  ],
+  "entryInstructions": [
+    "Every task and meeting is an entry with the fields id, start, end, duration, project, task, note (see definition in csvFields).",
+    "The start time of the first entry is the start time of the day.",
+    "Every entry has a random duration between the minimumMinutesPerEntry and maximumMinutesPerEntry from the task or meeting rules (Math.floor(Math.random() * (maximumMinutesPerEntry - minimumMinutesPerEntry + 1)) + minimumMinutesPerEntry.)."
+  ],
+  "output": [
+    "Language: German",
+    "CSV file for download with the fields id, start, end, duration, project, task, note (see definition in csvFields).",
+    "No extensive explanation of the procedure and no source code output.",
+    "Statistics: Average working time per weekday, Average working hours per month, average core working hours on the weekdays Tuesday, Wednesday and Thursday"
+  ],
+  "meetings": [
+    {
+      "id": "ao-weekly",
+      "names": [
+        "AO Entwicklung",
+        "AO Meeting",
+        "A&O Meeting",
+        "A&O Entwicklung",
+        "AO Weekly",
+        "A&O Weekly"
+      ],
+      "rules": {
+        "weekday": "Tuesday",
+        "startTime": "11:00",
+        "repeat": "every week",
+        "minimumMinutes": 50,
+        "maximumMinutes": 60
+      }
+    },
+    {
+      "id": "performance-weekly",
+      "names": [
+        "Performance Weekly",
+        "Performance Meeting",
+        "Performance Meeting Weekly",
+        "Performance Marketing Weekly"
+      ],
+      "rules": {
+        "weekday": "Wednesday",
+        "startTime": "11:30",
+        "repeat": "every week",
+        "minimumMinutes": 25,
+        "maximumMinutes": 32
+      }
+    },
+    {
+      "id": "wa-weekly",
+      "names": [
+        "WA Weekly",
+        "Analytics Weekly",
+        "WA Team Weekly",
+        "WA Team Meeting"
+      ],
+      "rules": {
+        "weekday": "Wednesday",
+        "startTime": "14:00",
+        "repeat": "every week",
+        "minimumMinutes": 45,
+        "maximumMinutes": 60
+      }
+    },
+    {
+      "id": "wa-prio",
+      "names": [
+        "WA Prio",
+        "WA Prio Meeting",
+        "Analytics Prio",
+        "Analytics Prio Meeting"
+      ],
+      "rules": {
+        "weekday": "Wednesday",
+        "startTime": "15:00",
+        "repeat": "every week",
+        "minimumMinutes": 45,
+        "maximumMinutes": 70
+      }
+    },
+    {
+      "id": "wa-ch",
+      "names": [
+        "WA CH",
+        "WA CH Meeting",
+        "Analytics CH",
+        "Analytics CH Meeting",
+        "CH WA Meeting",
+        "CH WA"
+      ],
+      "rules": {
+        "weekday": "Wednesday",
+        "startTime": "16:00",
+        "repeat": "every week",
+        "minimumMinutes": 13,
+        "maximumMinutes": 25
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "pm",
+      "names": [
+        "Mails, Teams, Jira",
+        "Mails, Teams, JIRA",
+        "Mails, Ticket-Kommentare, Teams",
+        "Mails, Abstimmung",
+        "JIRA, Mails, Confluence"
+      ],
+      "rules": {
+        "minimumMinutesPerEntry": 17,
+        "maximumMinutesPerEntry": 34,
+        "minimumEntriesPerDay": 1,
+        "maximumEntriesPerDay": 1,
+        "minimumEntriesPerWeek": 5,
+        "maximumEntriesPerWeek": 5
+      }
+    },
+    {
+      "id": "gtm",
+      "names": [
+        "Google Tag Manager",
+        "GTM",
+        "GTM Tags",
+        "GTM Bugfixing und Tests",
+        "Google Tag Manager Tests"
+      ],
+      "rules": {
+        "minimumMinutesPerEntry": 16,
+        "maximumMinutesPerEntry": 180,
+        "minimumEntriesPerDay": 0,
+        "maximumEntriesPerDay": 2,
+        "minimumEntriesPerWeek": 3,
+        "maximumEntriesPerWeek": 6
+      }
+    },
+    {
+      "id": "documentation",
+      "names": [
+        "Dokumentation",
+        "Confluence",
+        "Notion",
+        "Konzeption",
+        "Confluence Doku"
+      ],
+      "rules": {
+        "minimumMinutesPerEntry": 35,
+        "maximumMinutesPerEntry": 80,
+        "minimumEntriesPerDay": 0,
+        "maximumEntriesPerDay": 2,
+        "minimumEntriesPerWeek": 3,
+        "maximumEntriesPerWeek": 6
+      }
+    },
+    {
+      "id": "development",
+      "names": [
+        "JavaScript Entwicklung",
+        "JS",
+        "Python Testing",
+        "Python Entwicklung",
+        "Jupyter Notebook",
+        "JS Entwicklung",
+        "GTM JS",
+        "GTM JS Entwicklung",
+        "Google Tag Manager JS",
+        "Google Tag Manager Ultilities JS",
+        "Google Tag Manager Ultilities",
+        "Google Tag Manager JS Tags",
+        "Google Tag Manager JS Entwicklung",
+        "Google Tag Manager JS Tests",
+        "Google Tag Manager JS Bugfixing",
+        "Google Tag Manager JS Bugfixing und Tests",
+        "GTM JS Bugfixing, Tests",
+        "GTM JS Bugfixing und Tests",
+        "GTM JS Bugfixing",
+        "GTM JavaScript",
+        "GTM JavaScript Entwicklung"
+      ],
+      "rules": {
+        "minimumMinutesPerEntry": 45,
+        "maximumMinutesPerEntry": 180,
+        "minimumEntriesPerDay": 0,
+        "maximumEntriesPerDay": 2,
+        "minimumEntriesPerWeek": 2,
+        "maximumEntriesPerWeek": 7
+      }
+    },
+    {
+      "id": "abtests",
+      "names": [
+        "ABTasty",
+        "AB-Tests",
+        "JS AB-Tests",
+        "JavaScript AB-Tests",
+        "GTM JS AB-Tests",
+        "Google Tag Manager JS AB-Tests",
+        "Google Tag Manager JS AB-Tests Entwicklung",
+        "Google Tag Manager CSS Styling für AB-Tests",
+        "GTM CSS Styling für AB-Tests Entwicklung"
+      ],
+      "rules": {
+        "minimumMinutesPerEntry": 56,
+        "maximumMinutesPerEntry": 180,
+        "minimumEntriesPerDay": 0,
+        "maximumEntriesPerDay": 1,
+        "minimumEntriesPerWeek": 1,
+        "maximumEntriesPerWeek": 3
+      }
+    },
+    {
+      "id": "feeds",
+      "names": [
+        "Product Feeds",
+        "Produktfeeds",
+        "Channable",
+        "Channable Feeds",
+        "Feed Testings",
+        "Feed Optimierung"
+      ],
+      "rules": {
+        "minimumMinutesPerEntry": 22,
+        "maximumMinutesPerEntry": 72,
+        "minimumEntriesPerDay": 0,
+        "maximumEntriesPerDay": 2,
+        "minimumEntriesPerWeek": 1,
+        "maximumEntriesPerWeek": 6
+      }
+    },
+    {
+      "id": "chat",
+      "names": [
+        "Abstimmung",
+        "WA Abstimmung",
+        "Abstimmung mit Dev",
+        "Teams Abstimmung",
+        "JIRA-Kommentare"
+      ],
+      "rules": {
+        "minimumMinutesPerEntry": 6,
+        "maximumMinutesPerEntry": 19,
+        "minimumEntriesPerDay": 0,
+        "maximumEntriesPerDay": 2,
+        "minimumEntriesPerWeek": 3,
+        "maximumEntriesPerWeek": 8
+      }
+    }
+  ]
+}

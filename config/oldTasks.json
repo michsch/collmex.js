@@ -1,0 +1,16 @@
+{
+  "additionalRulesPriorityByIndex": [
+    "Create the meetings first, then fill the gaps with tasks (except the lunch break)",
+    "Follow all the rules under rules, including the workingHoursPerDay. The working hours per day are specified there.",
+    "Each day can have multiple entries (see weekday rules minimumTasksOrMeetings and maximumTasksOrMeetings).",
+    "Each day should have a lunch break (see rule lunchBreak).",
+    "The duration of tasks and meetings must be between the minimumMinutes and maximumMinutes defined in the task rules.",
+    "The duration of tasks and meetings should be a random number between the minimumMinutes and maximumMinutes (defined in the task rules), except the entry should fill a gap between two other entries perfectly.",
+    "Tasks should fill gaps between appointments as well as possible (except for the lunch break rule lunchBreak).",
+    "Tasks should be lined up in such a way that they follow each other as directly as possible (with the exception of the lunch break rule lunchBreak).",
+    "Add a short break in the afternoons of tuesdays, wednesdays and thursdays with a duration of 6 to 12 minutes if possible",
+    "When using the tasks, the name of the task should be randomly selected from the array name of the corresponding task.",
+    "The start and end times should be variable, provided this does not contradict any other rule.",
+    "The lunch break and the short break in the afternoon should not have a separate entry."
+  ]
+}
