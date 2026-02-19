@@ -9,7 +9,7 @@
 import https from 'https'
 import fs from 'fs'
 import tv4 from 'tv4'
-import csvSchema from './schema/collmex.json' assert { type: 'json' }
+import csvSchema from './schema/collmex.json' with { type: 'json' }
 import config from './config/local-env.js'
 import iconv from 'iconv-lite'
 import TymeToCollmex from './src/TymeToCollmex.js'
